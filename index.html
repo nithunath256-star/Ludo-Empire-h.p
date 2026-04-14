@@ -3,154 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Support | Ludo Empire</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Download Ludo Empire</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap');
-        body { background: #020617; color: white; font-family: 'Rajdhani', sans-serif; overflow: hidden; }
-        .chat-container { height: calc(100vh - 160px); overflow-y: auto; scroll-behavior: smooth; }
-        .user-msg { : linear-gradient(135deg, #fcd34d 0%, #b45309 100%); color: black; border-radius: 20px 20px 0 20px; }
-        .admin-msg { background: #1e293b; color: white; border-radius: 20px 20px 20px 0; }
-        .media-content { max-width: 200px; border-radius: 12px; margin-top: 5px; border: 2px solid rgba(255,255,255,0.1); }
-        .glass-input { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(15px); border-top: 1px solid rgba(255,255,255,0.05); }
-        #loading-bar { display: none; height: 2px; background: #fbbf24; position: fixed; top: 0; left: 0; transition: width 0.3s; }
+        :root {
+            --primary-color: #f1c40f; /* Ludo theme ke liye gold color */
+            --bg-color: #0f0c29;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(to bottom, #1a1a2e, #16213e, #0f0c29);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .app-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .app-name { font-size: 2.5rem; margin: 10px 0; font-weight: 800; }
+        .app-size { color: #f1c40f; font-size: 1.2rem; margin-bottom: 30px; font-weight: 500; }
+
+        .install-btn {
+            display: inline-block;
+            padding: 16px 50px;
+            background: linear-gradient(45deg, #f1c40f, #e67e22);
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 20px rgba(241, 196, 15, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .install-btn:hover { 
+            transform: scale(1.08); 
+            box-shadow: 0 8px 25px rgba(241, 196, 15, 0.6);
+        }
+
+        .media-section { margin-top: 60px; width: 100%; }
+        h3 { margin-bottom: 25px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+        
+        /* Video Styling */
+        .video-wrapper {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            line-height: 0;
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .ss-img {
+            width: 100%;
+            border-radius: 15px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .ss-img:hover { 
+            transform: scale(1.03); 
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.7));
+        }
+
+        footer { margin-top: 50px; padding-bottom: 30px; opacity: 0.5; font-size: 0.8rem; }
+
     </style>
 </head>
 <body>
-    <div id="loading-bar"></div>
-    
-    <header class="p-4 border-b border-white/5 flex items-center justify-between bg-slate-950/80 backdrop-blur-md">
-        <div class="flex items-center gap-3">
-            <button onclick="history.back()"><i class="fas fa-chevron-left"></i></button>
-            <div class="w-10 h-10 rounded-2xl gold-gradient flex items-center justify-center text-black font-black">S</div>
-            <div>
-                <h2 class="font-black text-xs uppercase tracking-tighter">Live Support</h2>
-                <p class="text-[9px] text-green-500 font-bold uppercase animate-pulse">Online Now</p>
+
+    <div class="container">
+        <div data-aos="fade-down">
+            <img src="https://i.ibb.co/k2c0KSNL/IMG-20260413-135754.png" alt="Ludo Empire Logo" class="app-logo">
+            <h1 class="app-name">Ludo Empire</h1>
+            <p class="app-size">Size: 36 MB</p>
+            <a href="https://github.com/nithunath256-star/Ludo-Empiree/releases/download/untagged-ca5f59bd98767edada86/Ludo.Empire.apk" class="install-btn">Install Now</a>
+        </div>
+
+        <div class="media-section" data-aos="zoom-in">
+            <h3>Ludo Empire use review</h3>
+            <div class="video-wrapper">
+                <video autoplay muted loop playsinline>
+                    <source src="lv_0_20260413151959.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
         </div>
-        <i class="fas fa-shield-alt text-yellow-500/50"></i>
-    </header>
 
-    <div id="chat-box" class="chat-container p-5 space-y-6"></div>
-
-    <div class="fixed bottom-0 left-0 right-0 p-4 glass-input">
-        <div class="flex items-center gap-2">
-            <input type="file" id="media-input" class="hidden" accept="image/*,video/*" onchange="uploadMedia(this.files[0])">
-            
-            <button onclick="document.getElementById('media-input').click()" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400">
-                <i class="fas fa-paperclip"></i>
-            </button>
-
-            <input id="msg-input" type="text" placeholder="Type message..." class="flex-1 bg-black/50 border border-white/5 rounded-full px-5 py-3 text-sm outline-none focus:border-yellow-500/50">
-            
-            <button id="mic-btn" onmousedown="startRecording()" onmouseup="stopRecording()" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-red-500 active:bg-red-500 active:text-white transition-all">
-                <i class="fas fa-microphone"></i>
-            </button>
-
-            <button onclick="sendMessage()" class="w-12 h-12 rounded-full gold-gradient text-black flex items-center justify-center shadow-lg">
-                <i class="fas fa-paper-plane"></i>
-            </button>
+        <div class="media-section">
+            <h3>Ludo Empire Usar interface</h3>
+            <div class="screenshot-grid">
+                <img src="https://i.ibb.co/nqwWk5nd/Screenshot-2026-04-13-15-02-27-83-dfe9e47898ceb0ab5f3370c6a1f0f3e5.jpg" class="ss-img" data-aos="fade-up">
+                <img src="https://i.ibb.co/4n2TjW0t/Screenshot-2026-04-13-15-02-33-56-dfe9e47898ceb0ab5f3370c6a1f0f3e5.jpg" class="ss-img" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://i.ibb.co/wFmMFCmX/Screenshot-2026-04-13-15-02-41-90-dfe9e47898ceb0ab5f3370c6a1f0f3e5.jpg" class="ss-img" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://i.ibb.co/932YJ5YX/Screenshot-2026-04-13-15-02-51-47-dfe9e47898ceb0ab5f3370c6a1f0f3e5.jpg" class="ss-img" data-aos="fade-up" data-aos-delay="300">
+            </div>
         </div>
+
+        <footer>© 2026 Ludo Empire Fan Page</footer>
     </div>
 
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyDx4Op4Z93ut30pIfnmSqW8EB4yrb772Xa",
-            databaseURL: "https://tiger-8249f-default-rtdb.firebaseio.com",
-            projectId: "tiger-8249f",
-            storageBucket: "tiger-8249f.appspot.com"
-        };
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
-        const auth = firebase.auth();
-        const storage = firebase.storage();
-
-        let currentUser = null;
-        let mediaRecorder;
-        let audioChunks = [];
-
-        auth.onAuthStateChanged(user => {
-            if(user) { currentUser = user; loadMessages(); }
-            else { location.href = 'user.html'; }
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
         });
-
-        function loadMessages() {
-            db.ref('chats/' + currentUser.uid).on('value', s => {
-                const box = document.getElementById('chat-box');
-                box.innerHTML = "";
-                s.forEach(child => {
-                    const m = child.val();
-                    const isUser = m.sender === 'user';
-                    let content = m.text ? `<p>${m.text}</p>` : '';
-                    
-                    if(m.type === 'image') content = `<img src="${m.url}" class="media-content">`;
-                    if(m.type === 'video') content = `<video src="${m.url}" controls class="media-content"></video>`;
-                    if(m.type === 'audio') content = `<audio src="${m.url}" controls class="w-48 mt-2"></audio>`;
-
-                    box.innerHTML += `
-                        <div class="flex ${isUser ? 'justify-end' : 'justify-start'} animate-up">
-                            <div class="p-3 font-bold text-[11px] ${isUser ? 'user-msg' : 'admin-msg'} shadow-xl">
-                                ${content}
-                                <span class="block text-[8px] opacity-50 mt-1 text-right">${new Date(m.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
-                            </div>
-                        </div>`;
-                });
-                box.scrollTop = box.scrollHeight;
-            });
-        }
-
-        async function uploadMedia(file) {
-            if(!file) return;
-            const type = file.type.split('/')[0];
-            const ref = storage.ref(`support/${currentUser.uid}/${Date.now()}_${file.name}`);
-            
-            document.getElementById('loading-bar').style.display = 'block';
-            const task = ref.put(file);
-            task.on('state_changed', s => {
-                document.getElementById('loading-bar').style.width = (s.bytesTransferred / s.totalBytes * 100) + '%';
-            }, null, async () => {
-                const url = await ref.getDownloadURL();
-                saveMessage({ type, url, sender: 'user' });
-                document.getElementById('loading-bar').style.display = 'none';
-            });
-        }
-
-        function saveMessage(data) {
-            const finalData = { ...data, timestamp: Date.now(), userEmail: currentUser.email };
-            db.ref('chats/' + currentUser.uid).push(finalData);
-            db.ref('support_list/' + currentUser.uid).set({
-                lastMsg: data.text || `Sent a ${data.type}`,
-                email: currentUser.email,
-                uid: currentUser.uid,
-                timestamp: Date.now()
-            });
-        }
-
-        function sendMessage() {
-            const text = document.getElementById('msg-input').value;
-            if(!text) return;
-            saveMessage({ text, type: 'text', sender: 'user' });
-            document.getElementById('msg-input').value = "";
-        }
-
-        // Voice Recording Logic
-        async function startRecording() {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            mediaRecorder = new MediaRecorder(stream);
-            mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-            mediaRecorder.onstop = async () => {
-                const blob = new Blob(audioChunks, { type: 'audio/mp3' });
-                uploadMedia(new File([blob], "voice.mp3", { type: 'audio/mp3' }));
-                audioChunks = [];
-            };
-            mediaRecorder.start();
-        }
-        function stopRecording() { if(mediaRecorder) mediaRecorder.stop(); }
     </script>
 </body>
 </html>
